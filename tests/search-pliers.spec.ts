@@ -4,6 +4,9 @@ test('a search for "pliers" returns only products with "pliers" in the name', as
   page,
 }) => {
   await page.goto('https://practicesoftwaretesting.com');
+  await expect(page.getByRole('heading', { level: 5 }).first()).toHaveText(
+    /\S/
+  );
 
   await page.getByRole('textbox', { name: 'Search' }).fill('pliers');
   await page.getByRole('button', { name: 'Search', exact: true }).click();

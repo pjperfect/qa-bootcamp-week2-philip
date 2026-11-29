@@ -1,6 +1,6 @@
 // Page object for C1 Search by name (UI). Searching for "pliers" returns only products with "pliers" in the name.
 
-import { type Page, type Locator } from '@playwright/test';
+import { expect, type Page, type Locator } from '@playwright/test';
 
 export class SearchPage {
   readonly searchQuery: Locator;
@@ -15,6 +15,7 @@ export class SearchPage {
 
   async goto() {
     await this.page.goto('/');
+    await expect(this.productNames.first()).toHaveText(/\S/);
   }
 
   async SearchQuery() {
