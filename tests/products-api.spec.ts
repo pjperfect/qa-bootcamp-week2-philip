@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('write a small test that sends a GET to the products endpoint through the request fixture and checks the status and one field', async ({
+test('GET /products returns a non-empty list of products', async ({
   request,
 }) => {
   const url = 'https://api.practicesoftwaretesting.com/products';
@@ -10,9 +10,8 @@ test('write a small test that sends a GET to the products endpoint through the r
   expect(response.status()).toBe(200);
 
   const body = await response.json();
-  //   const body = { data: [] };
-
-  //   console.log(body);
 
   expect(body.data).toBeInstanceOf(Array);
+  expect(body.data.length).toBeGreaterThan(0);
+  expect(body.data[0]).toHaveProperty('name');
 });
