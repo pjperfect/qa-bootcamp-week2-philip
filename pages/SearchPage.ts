@@ -1,5 +1,3 @@
-// Page object for C1 Search by name (UI). Searching for "pliers" returns only products with "pliers" in the name.
-
 import { expect, type Page, type Locator } from '@playwright/test';
 
 export class SearchPage {
@@ -10,7 +8,7 @@ export class SearchPage {
   constructor(readonly page: Page) {
     this.searchQuery = page.locator('[data-test="search-query"]');
     this.searchCompleted = page.locator('[data-test="search_completed"]');
-    this.productNames = page.getByRole('heading', { level: 5 });
+    this.productNames = page.locator('[data-test="product-name"]');
   }
 
   async goto() {
@@ -18,21 +16,8 @@ export class SearchPage {
     await expect(this.productNames.first()).toHaveText(/\S/);
   }
 
-  async SearchQuery() {
-    await this.searchQuery.click();
-  }
-
-  async SearchFill() {
-    await this.searchQuery.fill('pliers');
-  }
-
-  async SearchSubmit() {
+  async searchFor(searchTerm: string) {
+    await this.searchQuery.fill(searchTerm);
     await this.searchQuery.press('Enter');
-  }
-
-  async ProductNames() {
-    const names = await this.productNames.allTextContents();
-
-    return names.length > 0 && names.every((name) => /pliers/i.test(name));
   }
 }
