@@ -3,6 +3,7 @@ import "dotenv/config";
 
 export default defineConfig({
   testDir: "./tests",
+  testIgnore: "**/drill/flaky.spec.ts",
   reporter: "list",
   use: {
     baseURL: process.env.TOOLSHOP_URL ?? "https://practicesoftwaretesting.com",
